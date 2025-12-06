@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <header class="card-header">
+    <h1>Edit File</h1>
+  </header>
+  <p class="meta">Editing: <strong>{{ file_obj.name }}</strong></p>
+  <form method="post" class="form">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="id_name">Name</label>
+      {{ form.name }}
+    </div>
+    <div class="form-group">
+      <label for="id_description">Description</label>
+      {{ form.description }}
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Save</button>
+      <a class="btn" href="{% url 'file_list' %}">Back</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

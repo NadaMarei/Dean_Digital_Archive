@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="card">
+  <header class="card-header">
+    <div class="header-top">
+      <h1>Your Files</h1>
+      <div class="header-actions">
+        <a class="btn primary" href="{% url 'file_upload' %}">Upload File</a>
+        <!-- <a class="btn" href="{% url 'email_sync' %}">Sync Email</a> -->
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <form method="get" class="search-form">
+      <div class="search-container">
+        <input 
+          type="text" 
+          name="q" 
+          value="{{ search_query }}"
+          placeholder="🔍 Search files by name or description..."
+          class="search-input"
+        />
+        <button type="submit" class="search-btn">Search</button>
+        {% if search_query %}
+          <a href="{% url 'file_list' %}" class="search-clear">Clear</a>
+        {% endif %}
+      </div>
+    </form>
+
+    <!-- Search Results Info -->
+    {% if search_query %}
+      <p class="search-info">
+        Found <strong>{{ files|length }}</strong> file{{ files|pluralize }} matching "<strong>{{ search_query }}</strong>"
+      </p>
+    {% endif %}
+  </header>
+
+  <div class="table-responsive">
+    <table class="file-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Uploaded</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in files %}
+        <tr>
+          <td>{{ f.name }}</td>
+          <td>{{ f.description|default:"-" }}</td>
+          <td>{{ f.uploaded_at }}</td>
+          <td>
+            <a href="{% url 'file_view' f.pk %}" class="link">View</a>
+            <a href="{% url 'file_download' f.pk %}" class="link">Download</a>
+            <a href="{% url 'file_edit' f.pk %}" class="link">Edit</a>
+            <a href="{% url 'file_delete' f.pk %}" class="link danger">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="empty">
+            {% if search_query %}
+              No files found matching your search.
+            {% else %}
+              No files uploaded yet.
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .header-top h1 {
+    margin: 0;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .search-form {
+    margin: 1rem 0;
+  }
+
+  .search-container {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+
+  .search-btn {
+    padding: 0.6rem 1rem;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .search-btn:hover {
+    background: #1d4ed8;
+  }
+
+  .search-clear {
+    padding: 0.6rem 1rem;
+    background: #f3f4f6;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .search-clear:hover {
+    background: #e5e7eb;
+  }
+
+  .search-info {
+    margin: 0.75rem 0 0 0;
+    font-size: 0.9rem;
+    color: #059669;
+    background: #ecfdf5;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    border-left: 3px solid #059669;
+  }
+
+  @media (max-width: 768px) {
+    .header-top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .search-input {
+      min-width: 100%;
+    }
+
+    .search-container {
+      width: 100%;
+    }
+  }
+</style>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>File Manager</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script defer src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Dean Digital Archive</div>
+    <nav class="topnav">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'file_list' %}">Files</a>
+      <a href="{% url 'file_upload' %}">Upload</a>
+    <!-- <a href="{% url 'email_sync' %}">Email Sync</a> -->  
+    </nav>
+  </header>
+
+  <main class="content">
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+   
+    {% block content %}{% endblock %}
+  </main>
+   <footer>
+      <p>&copy; 2025-2026 Developed by Eng.Nada Marey - BIS Teaching Assistant. All rights reserved.</p>
+  </footer>
+</body>
+</html>

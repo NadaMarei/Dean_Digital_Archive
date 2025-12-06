@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <header class="card-header danger">
+    <h1>Delete File</h1>
+  </header>
+  <p>Are you sure you want to delete <strong>{{ file_obj.name }}</strong>?</p>
+  <form method="post" class="form-inline">
+    {% csrf_token %}
+    <button class="btn danger" type="submit">Yes, delete</button>
+    <a class="btn" href="{% url 'file_list' %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

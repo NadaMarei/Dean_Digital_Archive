@@ -1,0 +1,91 @@
+<!-- {% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <header class="card-header">
+    <h1>📧 Sync Email Attachments</h1>
+  </header>
+  
+  <div class="sync-info">
+    <p><strong>📌 For Outlook/Hotmail:</strong></p>
+    <ul>
+      <li>IMAP Host: <code>imap-mail.outlook.com</code></li>
+      <li>Port: <code>993</code></li>
+      <li>If 2FA enabled: Use <strong>App Password</strong> instead of regular password</li>
+    </ul>
+    
+    <p><strong>📌 For Gmail:</strong></p>
+    <ul>
+      <li>IMAP Host: <code>imap.gmail.com</code></li>
+      <li>Port: <code>993</code></li>
+      <li>Use <strong>App Password</strong> (generate in Google Account settings)</li>
+    </ul>
+  </div>
+
+  <form method="post" class="form">
+    {% csrf_token %}
+    
+    <div class="form-group">
+      <label for="host">IMAP Host *</label>
+      <input type="text" name="host" id="host" required placeholder="imap-mail.outlook.com" />
+      <small>Common hosts: imap-mail.outlook.com, imap.gmail.com, imap.mail.yahoo.com</small>
+    </div>
+    
+    <div class="form-group">
+      <label for="username">Email Address *</label>
+      <input type="email" name="username" id="username" required placeholder="your.email@outlook.com" />
+    </div>
+    
+    <div class="form-group">
+      <label for="password">Password or App Password *</label>
+      <input type="password" name="password" id="password" required placeholder="Your password" />
+      <small>⚠️ If you have 2-factor authentication enabled, use an App Password</small>
+    </div>
+    
+    <div class="form-group">
+      <label for="mailbox">Mailbox Folder</label>
+      <input type="text" name="mailbox" id="mailbox" value="INBOX" placeholder="INBOX, Sent, etc." />
+      <small>Default: INBOX</small>
+    </div>
+    
+    <div class="form-actions">
+      <button class="btn primary" type="submit">🔄 Sync Attachments</button>
+      <a class="btn" href="{% url 'file_list' %}">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<style>
+  .sync-info {
+    background: #f0f7ff;
+    border-left: 4px solid #2563eb;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .sync-info ul {
+    margin: 0.5rem 0 0 1.5rem;
+    padding: 0;
+  }
+  
+  .sync-info li {
+    margin-bottom: 0.4rem;
+  }
+  
+  .sync-info code {
+    background: #e0eeff;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-family: monospace;
+  }
+  
+  small {
+    display: block;
+    margin-top: 0.3rem;
+    color: #6b7280;
+  }
+</style>
+
+{% endblock %} -->

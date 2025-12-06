@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1>Dean Digital Archive</h1>
+    <p class="subtitle">Overview of your files and storage</p>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+    <!-- Total Files Card -->
+    <div class="stat-card stat-card-blue">
+      <div class="stat-icon">📁</div>
+      <div class="stat-content">
+        <p class="stat-label">Total Files</p>
+        <h2 class="stat-value">{{ total_files }}</h2>
+        <p class="stat-subtext">Stored locally</p>
+      </div>
+    </div>
+
+    <!-- Total Storage Card -->
+    <div class="stat-card stat-card-green">
+      <div class="stat-icon">💾</div>
+      <div class="stat-content">
+        <p class="stat-label">Total Storage</p>
+        <h2 class="stat-value">{{ total_size }}</h2>
+        <p class="stat-subtext">Used space</p>
+      </div>
+    </div>
+
+    <!-- Average Size Card -->
+    <div class="stat-card stat-card-purple">
+      <div class="stat-icon">📊</div>
+      <div class="stat-content">
+        <p class="stat-label">File Types</p>
+        <h2 class="stat-value">{{ top_extensions|length }}</h2>
+        <p class="stat-subtext">Different formats</p>
+      </div>
+    </div>
+
+    <!-- Recent Upload Card -->
+    <div class="stat-card stat-card-orange">
+      <div class="stat-icon">⏱️</div>
+      <div class="stat-content">
+        <p class="stat-label">Last Upload</p>
+        <h2 class="stat-value">
+          {% if recent_files %}
+            {{ recent_files.0.uploaded_at|date:"M d" }}
+          {% else %}
+            —
+          {% endif %}
+        </h2>
+        <p class="stat-subtext">Recent activity</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="dashboard-row">
+    <!-- File Type Distribution -->
+    <div class="chart-card">
+      <h3>📈 File Types</h3>
+      <div class="file-type-list">
+    {% for ext, count, percentage in top_extensions %}
+    <div class="type-item">
+    <div class="type-info">
+        <span class="type-label">{{ ext }}</span>
+        <span class="type-count">{{ count }} file{{ count|pluralize }}</span>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" data-width="{% widthratio count max_count 100 %}"></div>
+    </div>
+
+    </div>
+    {% empty %}
+    <p class="empty-state">No files uploaded yet</p>
+    {% endfor %}
+      </div>
+    </div>
+
+    <!-- Recent Files -->
+    <div class="chart-card">
+      <h3>📋 Recent Files</h3>
+      <div class="file-list">
+        {% for file in recent_files %}
+        <div class="file-item">
+          <div class="file-name">{{ file.name }}</div>
+          <div class="file-meta">{{ file.uploaded_at|date:"M d, g:i A" }}</div>
+        </div>
+        {% empty %}
+        <p class="empty-state">No recent files</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="dashboard-actions">
+    <a href="{% url 'file_upload' %}" class="btn-dashboard primary">Upload File</a>
+    <a href="{% url 'file_list' %}" class="btn-dashboard secondary">View All Files</a>
+   <!--   <a href="{% url 'email_sync' %}" class="btn-dashboard">Sync Email</a> -->
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.progress-fill').forEach(function(elem) {
+    var width = elem.getAttribute('data-width');
+    elem.style.width = width + '%';
+  });
+</script>
+
+{% endblock %}
